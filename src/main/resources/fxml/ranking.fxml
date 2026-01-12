@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ryan.dormitory.controller.RankingController"
+      spacing="10"
+      alignment="CENTER"
+      prefWidth="900"
+      prefHeight="600"
+      style="-fx-padding: 14;">
+
+    <Label fx:id="titleLabel"
+           text="宿舍综合评分排行榜"
+           style="-fx-font-size: 20px;" />
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="综合排行榜" onAction="#loadScoreRanking"/>
+        <Button text="卫生排行榜" onAction="#loadHygieneRanking"/>
+    </HBox>
+
+    <TableView fx:id="table" prefWidth="820" prefHeight="480">
+        <columns>
+            <TableColumn fx:id="rankCol" text="排名" prefWidth="100"/>
+            <TableColumn fx:id="buildingCol" text="楼栋" prefWidth="240"/>
+            <TableColumn fx:id="roomCol" text="宿舍号" prefWidth="240"/>
+            <TableColumn fx:id="scoreCol" text="总分" prefWidth="240"/>
+
+        </columns>
+    </TableView>
+
+</VBox>

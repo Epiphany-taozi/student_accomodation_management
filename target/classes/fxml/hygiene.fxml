@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ryan.dormitory.controller.HygieneController"
+      spacing="10"
+      style="-fx-padding: 14;">
+
+    <!-- 录入区 -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="dormBox" promptText="选择宿舍" prefWidth="240"/>
+        <ComboBox fx:id="staffBox" promptText="选择管理人员" prefWidth="220"/>
+        <TextField fx:id="scoreField" promptText="卫生分（整数）" prefWidth="160"/>
+        <DatePicker fx:id="datePicker" prefWidth="160"/>
+
+        <Button text="录入检查" onAction="#addCheck"/>
+        <Button text="刷新" onAction="#refresh"/>
+    </HBox>
+
+    <!-- 列表区 -->
+    <TableView fx:id="table" prefHeight="450">
+        <columns>
+            <TableColumn fx:id="idCol" text="ID" prefWidth="70"/>
+            <TableColumn fx:id="dormIdCol" text="宿舍ID" prefWidth="100"/>
+            <TableColumn fx:id="staffCol" text="管理人员" prefWidth="160"/>
+            <TableColumn fx:id="scoreCol" text="卫生分" prefWidth="100"/>
+            <TableColumn fx:id="dateCol" text="检查日期" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+</VBox>

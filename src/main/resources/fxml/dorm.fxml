@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ryan.dormitory.controller.DormController"
+      spacing="10" style="-fx-padding: 14;">
+
+    <HBox spacing="10">
+        <TextField fx:id="buildingField" promptText="楼栋（如：1号楼）" prefWidth="200"/>
+        <TextField fx:id="roomField" promptText="宿舍号（如：101）" prefWidth="200"/>
+        <Button text="新增宿舍" onAction="#addDorm"/>
+        <Button text="刷新" onAction="#refresh"/>
+    </HBox>
+
+    <TableView fx:id="dormTable" prefHeight="450">
+        <columns>
+            <TableColumn fx:id="idCol" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="buildingCol" text="楼栋" prefWidth="250"/>
+            <TableColumn fx:id="roomCol" text="宿舍号" prefWidth="250"/>
+        </columns>
+    </TableView>
+
+</VBox>

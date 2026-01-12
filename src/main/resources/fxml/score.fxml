@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ryan.dormitory.controller.ScoreController"
+      spacing="10" style="-fx-padding: 14;">
+
+    <HBox spacing="10">
+        <ComboBox fx:id="dormBox" promptText="选择宿舍" prefWidth="260"/>
+        <ComboBox fx:id="staffBox" promptText="选择管理人员" prefWidth="220"/>
+
+        <TextField fx:id="scoreField" promptText="分数（整数）" prefWidth="160"/>
+        <DatePicker fx:id="datePicker" prefWidth="160"/>
+        <Button text="录入评分" onAction="#addScore"/>
+        <Button text="刷新" onAction="#refresh"/>
+    </HBox>
+
+    <TableView fx:id="scoreTable" prefHeight="450">
+        <columns>
+            <TableColumn fx:id="idCol" text="ID" prefWidth="80"/>
+            <TableColumn fx:id="dormIdCol" text="宿舍ID" prefWidth="120"/>
+            <TableColumn fx:id="staffCol" text="管理人员" prefWidth="180"/>
+
+            <TableColumn fx:id="scoreCol" text="分数" prefWidth="120"/>
+            <TableColumn fx:id="dateCol" text="日期" prefWidth="180"/>
+        </columns>
+    </TableView>
+
+</VBox>
